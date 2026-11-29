@@ -26,7 +26,15 @@ class PriorityPolicy:
         """Calcula prioridad usando solo urgencia e importe sintético."""
         # La urgencia prevalece aunque el importe sea bajo. Un importe igual o
         # superior a 10 000 también requiere atención prioritaria en el Lab.
-        raise NotImplementedError("TODO: completar PriorityPolicy.calculate")
+        # Tarea 4 | Aplica la urgencia y los umbrales de importe en orden para
+        # producir una prioridad explícita, determinista y fácil de auditar.
+        if incident.urgent:
+            return "HIGH"
+        if incident.amount_eur >= 10_000:
+            return "HIGH"
+        if incident.amount_eur >= 1_000:
+            return "MEDIUM"
+        return "LOW"
 
 
 class IncidentClassificationService:
@@ -42,7 +50,31 @@ class IncidentClassificationService:
         """Construye una predicción trazable para una incidencia."""
         # Categoría y prioridad son dimensiones distintas: el modelo interpreta
         # el texto; la política aplica reglas operativas visibles.
-        raise NotImplementedError("TODO: completar IncidentClassificationService.classify")
+        # Tarea 5 | Combina clasificador y política inyectados en una Prediction
+        # explicada para que la propuesta pueda revisarse sin acoplar el servicio.
+        category, confidence = self.classifier.predict(incident.description)
+        priority = self.priority_policy.calculate(incident)
+
+        if incident.urgent:
+            priority_reason = "la incidencia está marcada como urgente"
+        elif incident.amount_eur >= 10_000:
+            priority_reason = "el importe es igual o superior a 10000 EUR"
+        elif incident.amount_eur >= 1_000:
+            priority_reason = "el importe es igual o superior a 1000 EUR"
+        else:
+            priority_reason = "no es urgente y el importe es inferior a 1000 EUR"
+
+        explanation = (
+            f"Categoría sugerida: {category} (confianza {confidence:.4f}); "
+            f"prioridad {priority} porque {priority_reason}."
+        )
+        return Prediction(
+            incident_id=incident.incident_id,
+            category=category,
+            confidence=confidence,
+            priority=priority,
+            explanation=explanation,
+        )
 
     def classify_all(self, incidents: list[Incident]) -> list[Prediction]:
         """Aplica el mismo caso de uso a todas las incidencias, en orden."""

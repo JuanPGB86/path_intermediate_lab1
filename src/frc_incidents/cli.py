@@ -19,8 +19,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     """Carga datos, entrena, clasifica y escribe el resultado final."""
     args = build_parser().parse_args()
-    # La composición ocurre en el borde de la aplicación: cada clase conserva
-    # una responsabilidad y el CLI decide cómo conectarlas.
+    # Tarea 6 | Compone adaptadores y servicio en el borde de la aplicación
+    # para mantener las reglas fuera del CLI y evitar duplicar lógica.
     classifier = ProvidedNaiveBayesClassifier().fit(TrainingCsvRepository().load(args.training))
     service = IncidentClassificationService(classifier, PriorityPolicy())
     predictions = service.classify_all(IncidentCsvRepository().load(args.input))
