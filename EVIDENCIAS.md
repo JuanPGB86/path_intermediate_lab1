@@ -2,7 +2,7 @@
 
 ## Identificación
 
-Nombre/equipo: pendiente.  
+Nombre/equipo: Juan Pedro Gómez Béliz.  
 Python y fecha: Python 3.12.10 · 25-11-2026.
 
 ## Comprobaciones reales
@@ -47,9 +47,11 @@ Python y fecha: Python 3.12.10 · 25-11-2026.
 
 ## Ayuda consultada y comprensión
 
-Consulté la guía de inicio, la guía del alumno y `LEEME_PRACTICA.md`. También recibí ayuda para las Tareas 1 a 6; comprobé los resultados con pruebas específicas, la suite completa y la ejecución real del CLI. `Incident` valida los datos de entrada, `Prediction` valida el contrato de salida, los repositorios convierten las filas CSV, el clasificador transforma texto en categoría y confianza, la política asigna prioridad, el servicio explica la predicción y el CLI compone el flujo.
+Consulté la guía de inicio, la guía del alumno y `LEEME_PRACTICA.md`. Usé los conocimietnos del curso 0 de Python y la interfaz de IA de Copilot asociada a la cuenta de GITHUB.Comprobé los resultados con pruebas específicas, la suite completa y la ejecución real del CLI. `Incident` valida los datos de entrada, `Prediction` valida el contrato de salida, los repositorios convierten las filas CSV, el clasificador transforma texto en categoría y confianza, la política asigna prioridad, el servicio explica la predicción y el CLI compone el flujo.
 
 La **categoría** describe el tipo de incidencia y la propone el clasificador a partir del texto; la **prioridad** ordena la atención según urgencia e importe. Una invariante comprobada es que `Incident` rechaza un importe negativo. Los datos son sintéticos y una persona analista conserva la decisión: la salida solo propone una clasificación y no ejecuta acciones materiales.
+
+La autoevaluación la ejecuta directamente Copilot:
 
 ## Autoevaluación
 
